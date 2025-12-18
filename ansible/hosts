@@ -1,0 +1,2 @@
+[web]
+lab01 ansible_connection=docker

@@ -1,0 +1,30 @@
+---
+- name: Configure web container
+  hosts: web
+  gather_facts: false
+
+  vars_files:
+    - vars.yml
+
+  tasks:
+    - name: Install nginx
+      apt:
+        name: "{{ nginx_package }}" 
+        state: present
+        update_cache: yes
+
+    - name: Ensure nginx is started
+      service:
+        name: nginx
+        state: started
+  handlers:
+    - name: restart nginx
+      service:
+        name: nginx
+        state: restarted
+
+    - name: copy config
+      copy:
+        src: files/nginx.conf
+        dest: /etc/nginx/nginx.conf
+      notify: restart nginx
